@@ -1,8 +1,21 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Platform, EmitterSubscription } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  initConnection,
+  endConnection,
+  getSubscriptions,
+  requestSubscription,
+  finishTransaction,
+  purchaseUpdatedListener,
+  purchaseErrorListener,
+  ErrorCode,
+  type Purchase,
+  type Subscription,
+} from 'react-native-iap';
 import { StarfieldBackground, CosmicCard, PromoCodeInput } from '../components';
 import { Colors } from '../constants/colors';
+import { IAPProductIds } from '../constants/revenuecat';
 import { useAuthStore } from '../stores/useAuthStore';
 
 const TIERS = [
@@ -48,10 +61,67 @@ const TIERS = [
   },
 ];
 
+type PaidTier = 'premium' | 'pro';
+
+// Only Premium and Pro have store product IDs defined (see IAPProductIds).
+// Elite has no product ID yet, so it cannot be purchased.
+const TIER_SKUS: Record<PaidTier, string> = Platform.OS === 'ios'
+  ? { premium: IAPProductIds.ios.premium, pro: IAPProductIds.ios.pro }
+  : { premium: IAPProductIds.android.premium, pro: IAPProductIds.android.pro };
+
+const SKU_TIERS: Record<string, PaidTier> = {
+  [TIER_SKUS.premium]: 'premium',
+  [TIER_SKUS.pro]: 'pro',
+};
+
 export const SubscriptionScreen: React.FC = () => {
   const user = useAuthStore((s) => s.user);
   const updateSubscription = useAuthStore((s) => s.updateSubscription);
   const addReferral = useAuthStore((s) => s.addReferral);
+  const subscriptionsRef = useRef<Subscription[]>([]);
+  const purchaseUpdateRef = useRef<EmitterSubscription | null>(null);
+  const purchaseErrorRef = useRef<EmitterSubscription | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+
+    const setupIap = async () => {
+      try {
+        await initConnection();
+        const subs = await getSubscriptions({ skus: [TIER_SKUS.premium, TIER_SKUS.pro] });
+        if (mounted) subscriptionsRef.current = subs;
+      } catch (error) {
+        console.warn('IAP setup failed', error);
+      }
+
+      purchaseUpdateRef.current = purchaseUpdatedListener(async (purchase: Purchase) => {
+        const tier = SKU_TIERS[purchase.productId];
+        if (!tier) return;
+        try {
+          // Only activate a tier on a real, store-confirmed purchase event.
+          await updateSubscription(tier);
+          await finishTransaction({ purchase, isConsumable: false });
+          Alert.alert('Success', `${tier.charAt(0).toUpperCase() + tier.slice(1)} activated!`);
+        } catch (error) {
+          console.warn('Failed to finish purchase', error);
+        }
+      });
+
+      purchaseErrorRef.current = purchaseErrorListener((error) => {
+        if (error.code === ErrorCode.E_USER_CANCELLED) return;
+        Alert.alert('Purchase Error', error.message || 'Something went wrong with your purchase. Please try again.');
+      });
+    };
+
+    setupIap();
+
+    return () => {
+      mounted = false;
+      purchaseUpdateRef.current?.remove();
+      purchaseErrorRef.current?.remove();
+      endConnection().catch(() => undefined);
+    };
+  }, [updateSubscription]);
 
   const handleSubscribe = async (tier: 'free' | 'premium' | 'pro' | 'elite') => {
     if (tier === 'free') {
@@ -59,10 +129,29 @@ export const SubscriptionScreen: React.FC = () => {
       Alert.alert('Done', 'You are now on the Free plan.');
       return;
     }
-    Alert.alert('Subscription', `In a real app, this would initiate purchase for ${tier}. For now, we'll activate it.`, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Activate', onPress: async () => { await updateSubscription(tier); Alert.alert('Success', `${tier.charAt(0).toUpperCase() + tier.slice(1)} activated!`); } },
-    ]);
+    if (tier === 'elite') {
+      Alert.alert('Coming Soon', 'Elite is not available for purchase yet. Please check back soon.');
+      return;
+    }
+    const sku = TIER_SKUS[tier];
+    try {
+      if (Platform.OS === 'android') {
+        const sub = subscriptionsRef.current.find((s) => s.productId === sku);
+        const offerToken = sub && 'subscriptionOfferDetails' in sub
+          ? sub.subscriptionOfferDetails[0]?.offerToken
+          : undefined;
+        if (!offerToken) {
+          Alert.alert('Unavailable', 'This plan is not available right now. Please try again later.');
+          return;
+        }
+        await requestSubscription({ sku, subscriptionOffers: [{ sku, offerToken }] });
+      } else {
+        await requestSubscription({ sku });
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Something went wrong starting your purchase. Please try again.';
+      Alert.alert('Purchase Error', message);
+    }
   };
 
   const handleReferral = async () => {

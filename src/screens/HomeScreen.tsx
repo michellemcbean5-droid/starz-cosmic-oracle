@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Share } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
+import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads';
 import { StarfieldBackground, CosmicCard, ZodiacIcon } from '../components';
 import { Colors } from '../constants/colors';
 import { ZODIAC_SIGNS } from '../constants/astrology';
@@ -128,6 +129,12 @@ via Starz Cosmic Oracle`,
           )}
 
           {loading && <Text style={styles.loading}>The stars are aligning...</Text>}
+
+          {(!user || user.subscription === 'free') && (
+            <View style={styles.adContainer}>
+              <BannerAd unitId={TestIds.BANNER} size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} />
+            </View>
+          )}
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -160,4 +167,5 @@ const styles = StyleSheet.create({
   placeholder: { padding: 24, alignItems: 'center', marginTop: 40 },
   placeholderText: { color: Colors.textSecondary, textAlign: 'center', fontSize: 14 },
   loading: { color: Colors.starGold, textAlign: 'center', marginTop: 40, fontSize: 16 },
+  adContainer: { alignItems: 'center', marginTop: 16, marginBottom: 24 },
 });
