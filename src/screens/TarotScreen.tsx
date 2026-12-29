@@ -53,7 +53,7 @@ via Starz Cosmic Oracle`,
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>🔮 Tarot Reading</Text>
+          <Text style={styles.title} accessibilityRole="header">🔮 Tarot Reading</Text>
           <Text style={styles.subtitle}>Ask the cosmic cards</Text>
 
           <CosmicCard style={styles.formCard}>
@@ -66,8 +66,16 @@ via Starz Cosmic Oracle`,
               placeholderTextColor={Colors.textMuted}
               multiline
               numberOfLines={3}
+              accessibilityLabel="Your question for the tarot reading (optional)"
             />
-            <TouchableOpacity style={styles.btn} onPress={handleDraw} disabled={loading}>
+            <TouchableOpacity
+              style={styles.btn}
+              onPress={handleDraw}
+              disabled={loading}
+              accessibilityRole="button"
+              accessibilityLabel="Draw 3 tarot cards"
+              accessibilityState={{ disabled: loading, busy: loading }}
+            >
               <Text style={styles.btnText}>{loading ? 'Shuffling...' : 'Draw 3 Cards'}</Text>
             </TouchableOpacity>
           </CosmicCard>
@@ -83,7 +91,12 @@ via Starz Cosmic Oracle`,
               <CosmicCard style={styles.interpretationCard}>
                 <Text style={styles.interpretationTitle}>Interpretation</Text>
                 <Text style={styles.interpretationText}>{reading.interpretation}</Text>
-                <TouchableOpacity style={styles.shareBtn} onPress={handleShare}>
+                <TouchableOpacity
+                  style={styles.shareBtn}
+                  onPress={handleShare}
+                  accessibilityRole="button"
+                  accessibilityLabel="Share this tarot reading"
+                >
                   <Text style={styles.shareText}>📤 Share Reading</Text>
                 </TouchableOpacity>
               </CosmicCard>

@@ -38,7 +38,7 @@ export const HistoryScreen: React.FC = () => {
     <View style={styles.container}>
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
-        <Text style={styles.title}>📜 History</Text>
+        <Text style={styles.title} accessibilityRole="header">📜 History</Text>
         <Text style={styles.subtitle}>Your past cosmic readings</Text>
 
         {history.length > 0 ? (
@@ -49,7 +49,12 @@ export const HistoryScreen: React.FC = () => {
             contentContainerStyle={styles.list}
             showsVerticalScrollIndicator={false}
             ListFooterComponent={
-              <TouchableOpacity style={styles.clearBtn} onPress={clearHistory}>
+              <TouchableOpacity
+                style={styles.clearBtn}
+                onPress={clearHistory}
+                accessibilityRole="button"
+                accessibilityLabel="Clear all reading history"
+              >
                 <Text style={styles.clearText}>Clear History</Text>
               </TouchableOpacity>
             }

@@ -63,7 +63,7 @@ export const DreamScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>🌙 Dream Oracle</Text>
+          <Text style={styles.title} accessibilityRole="header">🌙 Dream Oracle</Text>
           <Text style={styles.subtitle}>Unlock the secrets of your subconscious</Text>
 
           <CosmicCard style={styles.formCard}>
@@ -77,11 +77,15 @@ export const DreamScreen: React.FC = () => {
               multiline
               numberOfLines={6}
               textAlignVertical="top"
+              accessibilityLabel="Describe your dream"
             />
             <TouchableOpacity
               style={[styles.btn, (!dream.trim() || loading) && styles.btnDisabled]}
               onPress={handleInterpret}
               disabled={!dream.trim() || loading}
+              accessibilityRole="button"
+              accessibilityLabel="Interpret dream"
+              accessibilityState={{ disabled: !dream.trim() || loading, busy: loading }}
             >
               {loading ? (
                 <ActivityIndicator color={Colors.textPrimary} />
@@ -117,7 +121,7 @@ export const DreamScreen: React.FC = () => {
                 </View>
               </CosmicCard>
 
-              <TouchableOpacity style={styles.shareBtn} onPress={handleShare}>
+              <TouchableOpacity style={styles.shareBtn} onPress={handleShare} accessibilityRole="button" accessibilityLabel="Share this reading">
                 <Text style={styles.shareText}>📤 Share Interpretation</Text>
               </TouchableOpacity>
             </>

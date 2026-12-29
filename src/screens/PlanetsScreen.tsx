@@ -20,7 +20,7 @@ export const PlanetsScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>🪐 Planetary Transits</Text>
+          <Text style={styles.title} accessibilityRole="header">🪐 Planetary Transits</Text>
           <Text style={styles.subtitle}>Current cosmic weather</Text>
 
           <View style={styles.transitGrid}>
@@ -32,6 +32,9 @@ export const PlanetsScreen: React.FC = () => {
                   styles.transitCard,
                   selectedPlanet?.planet === transit.planet && styles.transitCardActive,
                 ]}
+                accessibilityRole="button"
+                accessibilityLabel={`${transit.planet} in ${transit.sign}${transit.isRetrograde ? ', retrograde' : ''}`}
+                accessibilityState={{ selected: selectedPlanet?.planet === transit.planet }}
               >
                 <PlanetBadge planet={transit.planet} sign={transit.sign} size="lg" isRetrograde={transit.isRetrograde} />
                 <Text style={styles.planetName}>{transit.planet}</Text>

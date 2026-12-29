@@ -61,7 +61,7 @@ via Starz Cosmic Oracle`,
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>Starz Cosmic Oracle</Text>
+          <Text style={styles.title} accessibilityRole="header">Starz Cosmic Oracle</Text>
           <Text style={styles.subtitle}>Your daily cosmic guidance</Text>
 
           <View style={styles.signRow}>
@@ -70,6 +70,9 @@ via Starz Cosmic Oracle`,
                 key={sign}
                 onPress={() => { setSelectedSign(sign); loadHoroscope(sign); }}
                 style={[styles.signBtn, selectedSign === sign && styles.signBtnActive]}
+                accessibilityRole="button"
+                accessibilityLabel={`Show horoscope for ${sign}`}
+                accessibilityState={{ selected: selectedSign === sign }}
               >
                 <ZodiacIcon sign={sign} size={36} showElement={false} />
               </TouchableOpacity>
@@ -116,7 +119,12 @@ via Starz Cosmic Oracle`,
                 </View>
               </View>
 
-              <TouchableOpacity style={styles.shareBtn} onPress={handleShare}>
+              <TouchableOpacity
+                style={styles.shareBtn}
+                onPress={handleShare}
+                accessibilityRole="button"
+                accessibilityLabel="Share this horoscope reading"
+              >
                 <Text style={styles.shareText}>📤 Share Reading</Text>
               </TouchableOpacity>
             </CosmicCard>
@@ -128,7 +136,11 @@ via Starz Cosmic Oracle`,
             </CosmicCard>
           )}
 
-          {loading && <Text style={styles.loading}>The stars are aligning...</Text>}
+          {loading && (
+            <Text style={styles.loading} accessibilityLiveRegion="polite">
+              The stars are aligning...
+            </Text>
+          )}
 
           {(!user || user.subscription === 'free') && (
             <View style={styles.adContainer}>

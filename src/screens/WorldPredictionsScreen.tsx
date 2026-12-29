@@ -29,7 +29,7 @@ export const WorldPredictionsScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>🌍 World Predictions</Text>
+          <Text style={styles.title} accessibilityRole="header">🌍 World Predictions</Text>
           <Text style={styles.subtitle}>What the planets and stars say about the collective — not just you</Text>
 
           {loading && (
@@ -45,7 +45,12 @@ export const WorldPredictionsScreen: React.FC = () => {
                 Couldn't reach the astrology engine. World predictions need a live connection
                 to the Starz Cosmic Oracle backend (Swiss Ephemeris server).
               </Text>
-              <TouchableOpacity style={styles.btn} onPress={load}>
+              <TouchableOpacity
+                style={styles.btn}
+                onPress={load}
+                accessibilityRole="button"
+                accessibilityLabel="Retry loading world predictions"
+              >
                 <Text style={styles.btnText}>Try Again</Text>
               </TouchableOpacity>
             </CosmicCard>

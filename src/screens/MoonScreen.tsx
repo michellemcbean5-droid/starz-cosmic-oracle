@@ -19,7 +19,11 @@ export const MoonScreen: React.FC = () => {
   const renderCalendarItem = ({ item }: { item: { date: string; phase: MoonPhase } }) => {
     const isToday = item.date === today.toISOString().split('T')[0];
     return (
-      <View style={[styles.dayCell, isToday && styles.dayCellActive]}>
+      <View
+        style={[styles.dayCell, isToday && styles.dayCellActive]}
+        accessible={true}
+        accessibilityLabel={`${item.date}: ${item.phase.phase}, ${item.phase.illumination}% illuminated${isToday ? ', today' : ''}`}
+      >
         <Text style={styles.dayEmoji}>{item.phase.emoji}</Text>
         <Text style={styles.dayNumber}>{parseInt(item.date.split('-')[2])}</Text>
         <Text style={styles.dayPhase}>{item.phase.phase}</Text>
@@ -32,7 +36,7 @@ export const MoonScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>🌙 Moon Phases</Text>
+          <Text style={styles.title} accessibilityRole="header">🌙 Moon Phases</Text>
           <Text style={styles.subtitle}>Lunar cycle & cosmic timing</Text>
 
           {currentPhase && <MoonPhaseDisplay phase={currentPhase} />}

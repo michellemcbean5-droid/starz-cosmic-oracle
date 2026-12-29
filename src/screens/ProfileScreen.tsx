@@ -61,7 +61,7 @@ export const ProfileScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>👤 Your Profile</Text>
+          <Text style={styles.title} accessibilityRole="header">👤 Your Profile</Text>
 
           <CosmicCard style={styles.profileCard}>
             <View style={styles.avatarRow}>
@@ -79,31 +79,46 @@ export const ProfileScreen: React.FC = () => {
           <CosmicCard style={styles.formCard}>
             <Text style={styles.sectionTitle}>Personal Details</Text>
             <Text style={styles.label}>Name</Text>
-            <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Your name" placeholderTextColor={Colors.textMuted} />
+            <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Your name" placeholderTextColor={Colors.textMuted} accessibilityLabel="Your name" />
             <Text style={styles.label}>Birth Date</Text>
-            <TextInput style={styles.input} value={birthDate} onChangeText={setBirthDate} placeholder="YYYY-MM-DD" placeholderTextColor={Colors.textMuted} />
+            <TextInput style={styles.input} value={birthDate} onChangeText={setBirthDate} placeholder="YYYY-MM-DD" placeholderTextColor={Colors.textMuted} accessibilityLabel="Birth date, format year-month-day" />
             <Text style={styles.label}>Birth Time</Text>
-            <TextInput style={styles.input} value={birthTime} onChangeText={setBirthTime} placeholder="HH:MM" placeholderTextColor={Colors.textMuted} />
+            <TextInput style={styles.input} value={birthTime} onChangeText={setBirthTime} placeholder="HH:MM" placeholderTextColor={Colors.textMuted} accessibilityLabel="Birth time, format hour colon minute" />
             <Text style={styles.label}>Birth Location</Text>
-            <TextInput style={styles.input} value={birthLocation} onChangeText={setBirthLocation} placeholder="City, Country" placeholderTextColor={Colors.textMuted} />
+            <TextInput style={styles.input} value={birthLocation} onChangeText={setBirthLocation} placeholder="City, Country" placeholderTextColor={Colors.textMuted} accessibilityLabel="Birth location, city and country" />
 
             <View style={styles.switchRow}>
               <Text style={styles.label}>Daily Notifications</Text>
-              <Switch value={notifications} onValueChange={toggleNotifications} trackColor={{ false: '#333', true: Colors.primary }} thumbColor={notifications ? Colors.starGold : '#999'} />
+              <Switch value={notifications} onValueChange={toggleNotifications} trackColor={{ false: '#333', true: Colors.primary }} thumbColor={notifications ? Colors.starGold : '#999'} accessibilityLabel="Daily notifications" />
             </View>
 
-            <TouchableOpacity style={styles.saveBtn} onPress={handleSave}>
+            <TouchableOpacity
+              style={styles.saveBtn}
+              onPress={handleSave}
+              accessibilityRole="button"
+              accessibilityLabel="Save profile"
+            >
               <Text style={styles.saveBtnText}>Save Profile</Text>
             </TouchableOpacity>
           </CosmicCard>
 
           <CosmicCard style={styles.formCard}>
             <Text style={styles.sectionTitle}>Cosmic Tools</Text>
-            <TouchableOpacity style={styles.toolBtn} onPress={() => navigation.navigate('BirthChart')}>
+            <TouchableOpacity
+              style={styles.toolBtn}
+              onPress={() => navigation.navigate('BirthChart')}
+              accessibilityRole="button"
+              accessibilityLabel="Open Precision Birth Chart"
+            >
               <Text style={styles.toolBtnText}>🌌 Precision Birth Chart</Text>
               <Text style={styles.toolBtnHint}>Exact planets, houses, Sabian symbols & Arabic Lots</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.toolBtn} onPress={() => navigation.navigate('WorldPredictions')}>
+            <TouchableOpacity
+              style={styles.toolBtn}
+              onPress={() => navigation.navigate('WorldPredictions')}
+              accessibilityRole="button"
+              accessibilityLabel="Open World Predictions"
+            >
               <Text style={styles.toolBtnText}>🌍 World Predictions</Text>
               <Text style={styles.toolBtnHint}>What the sky says about the year ahead for everyone</Text>
             </TouchableOpacity>

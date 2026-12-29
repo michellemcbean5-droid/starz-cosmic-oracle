@@ -164,7 +164,7 @@ export const SubscriptionScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>💎 Cosmic Plans</Text>
+          <Text style={styles.title} accessibilityRole="header">💎 Cosmic Plans</Text>
           <Text style={styles.subtitle}>Unlock the full universe</Text>
 
           {TIERS.map((tier) => (
@@ -194,6 +194,13 @@ export const SubscriptionScreen: React.FC = () => {
                 ]}
                 onPress={() => handleSubscribe(tier.key)}
                 disabled={user?.subscription === tier.key}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  user?.subscription === tier.key
+                    ? `${tier.name} plan is active`
+                    : `Subscribe to ${tier.name}, ${tier.price} ${tier.period}`
+                }
+                accessibilityState={{ disabled: user?.subscription === tier.key }}
               >
                 <Text style={styles.ctaText}>
                   {user?.subscription === tier.key ? '✓ Active' : tier.cta}
@@ -212,7 +219,12 @@ export const SubscriptionScreen: React.FC = () => {
             <Text style={styles.referralCount}>
               Current referrals: {user?.referralsCount || 0}/3
             </Text>
-            <TouchableOpacity style={styles.referralBtn} onPress={handleReferral}>
+            <TouchableOpacity
+              style={styles.referralBtn}
+              onPress={handleReferral}
+              accessibilityRole="button"
+              accessibilityLabel="Share Starz Cosmic Oracle with friends"
+            >
               <Text style={styles.referralBtnText}>📤 Share with Friends</Text>
             </TouchableOpacity>
           </CosmicCard>

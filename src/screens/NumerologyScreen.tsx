@@ -68,7 +68,7 @@ export const NumerologyScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>🔢 Numerology</Text>
+          <Text style={styles.title} accessibilityRole="header">🔢 Numerology</Text>
           <Text style={styles.subtitle}>Discover your cosmic numbers</Text>
 
           <CosmicCard style={styles.formCard}>
@@ -79,6 +79,7 @@ export const NumerologyScreen: React.FC = () => {
               onChangeText={setName}
               placeholder="Enter your name"
               placeholderTextColor={Colors.textMuted}
+              accessibilityLabel="Your name (optional)"
             />
             <Text style={styles.label}>Birth Date (for Life Path)</Text>
             <TextInput
@@ -87,6 +88,7 @@ export const NumerologyScreen: React.FC = () => {
               onChangeText={setBirthDate}
               placeholder="YYYY-MM-DD"
               placeholderTextColor={Colors.textMuted}
+              accessibilityLabel="Birth date, format year-month-day"
             />
             <Text style={styles.label}>Or Enter a Number</Text>
             <TextInput
@@ -96,11 +98,15 @@ export const NumerologyScreen: React.FC = () => {
               placeholder="7, 11, 22..."
               placeholderTextColor={Colors.textMuted}
               keyboardType="number-pad"
+              accessibilityLabel="A number to analyze"
             />
             <TouchableOpacity
               style={[styles.btn, loading && styles.btnDisabled]}
               onPress={handleCalculate}
               disabled={loading}
+              accessibilityRole="button"
+              accessibilityLabel="Calculate numerology"
+              accessibilityState={{ disabled: loading, busy: loading }}
             >
               {loading ? (
                 <ActivityIndicator color={Colors.textPrimary} />
@@ -126,7 +132,7 @@ export const NumerologyScreen: React.FC = () => {
                 )}
               </CosmicCard>
 
-              <TouchableOpacity style={styles.shareBtn} onPress={handleShare}>
+              <TouchableOpacity style={styles.shareBtn} onPress={handleShare} accessibilityRole="button" accessibilityLabel="Share this reading">
                 <Text style={styles.shareText}>📤 Share Reading</Text>
               </TouchableOpacity>
             </>
