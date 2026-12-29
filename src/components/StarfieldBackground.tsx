@@ -59,7 +59,9 @@ const Star: React.FC<StarProps> = ({ x, y, size, delay, duration }) => {
   );
 };
 
-export const StarfieldBackground: React.FC = () => {
+// Memoized: the starfield takes no props, so it never needs to re-render
+// when its parent screen updates state (it sits behind every screen).
+export const StarfieldBackground: React.FC = React.memo(() => {
   const stars = React.useMemo(() => {
     return Array.from({ length: 60 }, (_, i) => ({
       id: i,
@@ -84,7 +86,7 @@ export const StarfieldBackground: React.FC = () => {
       ))}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   star: {

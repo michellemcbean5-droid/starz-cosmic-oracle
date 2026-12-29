@@ -21,7 +21,11 @@ export const ZodiacIcon: React.FC<ZodiacIconProps> = ({ sign, size = 48, showEle
   const element = ZODIAC_ELEMENTS[sign];
   const color = elementColors[element];
   return (
-    <View style={[styles.container, { width: size, height: size, borderColor: color }]}>
+    <View
+      style={[styles.container, { width: size, height: size, borderColor: color }]}
+      accessible={true}
+      accessibilityLabel={`${sign}, ${element} sign`}
+    >
       <Text style={[styles.emoji, { fontSize: size * 0.55 }]} >{ZODIAC_EMOJIS[sign]}</Text>
       {showElement && <View style={[styles.elementDot, { backgroundColor: color }]} />}
     </View>

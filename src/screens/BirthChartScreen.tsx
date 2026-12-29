@@ -35,6 +35,24 @@ export const BirthChartScreen: React.FC = () => {
       Alert.alert('Premium Feature', 'Birth chart calculation requires Premium or Pro subscription.');
       return;
     }
+    // Validate before calculating: previously a malformed date produced an
+    // Invalid Date and a chart full of NaN positions with no explanation.
+    const parts = parseBirthParts();
+    const daysInMonth = new Date(parts.year, parts.month, 0).getDate();
+    const dateValid =
+      Number.isInteger(parts.year) && parts.year >= 1900 && parts.year <= 2100 &&
+      Number.isInteger(parts.month) && parts.month >= 1 && parts.month <= 12 &&
+      Number.isInteger(parts.day) && parts.day >= 1 && parts.day <= daysInMonth;
+    const timeValid =
+      Number.isInteger(parts.hour) && parts.hour >= 0 && parts.hour <= 23 &&
+      Number.isInteger(parts.minute) && parts.minute >= 0 && parts.minute <= 59;
+    if (!dateValid || !timeValid) {
+      Alert.alert(
+        'Check your birth details',
+        'Please enter a valid birth date (YYYY-MM-DD) and time (HH:MM) so your chart can be calculated.',
+      );
+      return;
+    }
     setLoading(true);
     setPrecise(null);
     setAiReading(null);
@@ -46,7 +64,6 @@ export const BirthChartScreen: React.FC = () => {
 
     // Then try the precision Swiss Ephemeris engine (real houses, aspects,
     // Sabian symbols, Arabic Lots). Falls back silently if unreachable.
-    const parts = parseBirthParts();
     const engineChart = await fetchPreciseChart({
       ...parts,
       city: birthLocation || undefined,
@@ -77,19 +94,26 @@ export const BirthChartScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>🌌 Birth Chart</Text>
+          <Text style={styles.title} accessibilityRole="header">🌌 Birth Chart</Text>
           <Text style={styles.subtitle}>Calculate your natal chart</Text>
 
           <CosmicCard style={styles.formCard}>
             <Text style={styles.label}>Birth Date</Text>
-            <TextInput style={styles.input} value={birthDate} onChangeText={setBirthDate} placeholder="YYYY-MM-DD" placeholderTextColor={Colors.textMuted} />
+            <TextInput style={styles.input} value={birthDate} onChangeText={setBirthDate} placeholder="YYYY-MM-DD" placeholderTextColor={Colors.textMuted} accessibilityLabel="Birth date, format year-month-day" />
             <Text style={styles.label}>Birth Time</Text>
-            <TextInput style={styles.input} value={birthTime} onChangeText={setBirthTime} placeholder="HH:MM" placeholderTextColor={Colors.textMuted} />
+            <TextInput style={styles.input} value={birthTime} onChangeText={setBirthTime} placeholder="HH:MM" placeholderTextColor={Colors.textMuted} accessibilityLabel="Birth time, format hour colon minute" />
             <Text style={styles.label}>Birth Location (city, country)</Text>
-            <TextInput style={styles.input} value={birthLocation} onChangeText={setBirthLocation} placeholder="e.g. New York, USA" placeholderTextColor={Colors.textMuted} />
+            <TextInput style={styles.input} value={birthLocation} onChangeText={setBirthLocation} placeholder="e.g. New York, USA" placeholderTextColor={Colors.textMuted} accessibilityLabel="Birth location, city and country" />
             <Text style={styles.hint}>Tip: use a city from the engine's list for exact coordinates and precise houses/rising sign.</Text>
 
-            <TouchableOpacity style={styles.btn} onPress={handleCalculate} disabled={loading}>
+            <TouchableOpacity
+              style={styles.btn}
+              onPress={handleCalculate}
+              disabled={loading}
+              accessibilityRole="button"
+              accessibilityLabel={isPremium ? 'Calculate birth chart' : 'Birth chart is a premium feature'}
+              accessibilityState={{ disabled: loading, busy: loading }}
+            >
               {loading ? <ActivityIndicator color={Colors.textInverse} /> : (
                 <Text style={styles.btnText}>{isPremium ? 'Calculate Chart' : '🔒 Premium Only'}</Text>
               )}

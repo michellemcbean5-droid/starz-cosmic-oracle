@@ -32,13 +32,24 @@ export const PromoCodeInput: React.FC = () => {
           placeholder="Enter code"
           placeholderTextColor={Colors.textMuted}
           autoCapitalize="characters"
+          accessibilityLabel="Promo or master access code"
+          returnKeyType="done"
+          onSubmitEditing={handleSubmit}
         />
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={handleSubmit}
+          accessibilityRole="button"
+          accessibilityLabel="Apply code"
+        >
           <Text style={styles.buttonText}>Apply</Text>
         </TouchableOpacity>
       </View>
       {result && (
-        <Text style={[styles.result, result.success ? styles.success : styles.error]}>
+        <Text
+          style={[styles.result, result.success ? styles.success : styles.error]}
+          accessibilityLiveRegion="polite"
+        >
           {result.message}
         </Text>
       )}

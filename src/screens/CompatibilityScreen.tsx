@@ -65,7 +65,7 @@ export const CompatibilityScreen: React.FC = () => {
       <StarfieldBackground />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Text style={styles.title}>💕 Compatibility</Text>
+          <Text style={styles.title} accessibilityRole="header">💕 Compatibility</Text>
           <Text style={styles.subtitle}>Discover cosmic connections</Text>
 
           {step === 1 && (
@@ -77,13 +77,21 @@ export const CompatibilityScreen: React.FC = () => {
                     key={sign}
                     onPress={() => setSign1(sign)}
                     style={[styles.signBtn, sign1 === sign && styles.signBtnActive]}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Your sign: ${sign}`}
+                    accessibilityState={{ selected: sign1 === sign }}
                   >
                     <ZodiacIcon sign={sign} size={40} showElement={false} />
                     <Text style={styles.signLabel}>{sign}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
-              <TouchableOpacity style={styles.nextBtn} onPress={() => setStep(2)}>
+              <TouchableOpacity
+                style={styles.nextBtn}
+                onPress={() => setStep(2)}
+                accessibilityRole="button"
+                accessibilityLabel="Continue to choose their sign"
+              >
                 <Text style={styles.nextBtnText}>Next →</Text>
               </TouchableOpacity>
             </CosmicCard>
@@ -98,6 +106,9 @@ export const CompatibilityScreen: React.FC = () => {
                     key={sign}
                     onPress={() => setSign2(sign)}
                     style={[styles.signBtn, sign2 === sign && styles.signBtnActive]}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Their sign: ${sign}`}
+                    accessibilityState={{ selected: sign2 === sign }}
                   >
                     <ZodiacIcon sign={sign} size={40} showElement={false} />
                     <Text style={styles.signLabel}>{sign}</Text>
@@ -105,10 +116,22 @@ export const CompatibilityScreen: React.FC = () => {
                 ))}
               </View>
               <View style={styles.btnRow}>
-                <TouchableOpacity style={styles.backBtn} onPress={() => setStep(1)}>
+                <TouchableOpacity
+                  style={styles.backBtn}
+                  onPress={() => setStep(1)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Back to your sign"
+                >
                   <Text style={styles.backBtnText}>← Back</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.analyzeBtn} onPress={handleAnalyze} disabled={loading}>
+                <TouchableOpacity
+                  style={styles.analyzeBtn}
+                  onPress={handleAnalyze}
+                  disabled={loading}
+                  accessibilityRole="button"
+                  accessibilityLabel="Analyze compatibility"
+                  accessibilityState={{ disabled: loading, busy: loading }}
+                >
                   {loading ? (
                     <ActivityIndicator color={Colors.textPrimary} />
                   ) : (
@@ -140,7 +163,7 @@ export const CompatibilityScreen: React.FC = () => {
                 )}
               </CosmicCard>
 
-              <TouchableOpacity style={styles.shareBtn} onPress={handleShare}>
+              <TouchableOpacity style={styles.shareBtn} onPress={handleShare} accessibilityRole="button" accessibilityLabel="Share this reading">
                 <Text style={styles.shareText}>📤 Share Result</Text>
               </TouchableOpacity>
             </>
@@ -160,7 +183,7 @@ function calculateCompatibilityScore(sign1: ZodiacSign, sign2: ZodiacSign): numb
   const e1 = elements[sign1];
   const e2 = elements[sign2];
   if (e1 === e2) return 85 + Math.floor(Math.random() * 15);
-  const compatible = { Fire: ['Air'], Air: ['Fire', 'Water'], Water: ['Earth', 'Air'], Earth: ['Water', 'Fire'] };
+  const compatible: Record<string, string[]> = { Fire: ['Air'], Air: ['Fire', 'Water'], Water: ['Earth', 'Air'], Earth: ['Water', 'Fire'] };
   if (compatible[e1]?.includes(e2)) return 70 + Math.floor(Math.random() * 25);
   return 45 + Math.floor(Math.random() * 30);
 }

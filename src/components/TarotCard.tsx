@@ -27,15 +27,22 @@ export const TarotCardComponent: React.FC<TarotCardProps> = ({ card, index, onPr
   const backRotate = anim.interpolate({ inputRange: [0, 1], outputRange: ['180deg', '360deg'] });
 
   return (
-    <TouchableOpacity onPress={flip} activeOpacity={0.8}>
+    <TouchableOpacity
+      onPress={flip}
+      activeOpacity={0.8}
+      accessibilityRole="button"
+      accessibilityLabel={flipped ? `Tarot card ${index + 1}: ${card.name}` : `Tarot card ${index + 1}, face down`}
+      accessibilityHint="Double tap to flip the card"
+      accessibilityState={{ selected: flipped }}
+    >
       <View style={styles.cardContainer}>
-        <Animated.View style={[styles.card, { transform: [{ rotateY: frontRotate }] }]}>
+        <Animated.View style={[styles.card, { transform: [{ perspective: 1000 }, { rotateY: frontRotate }] }]}>
           <View style={styles.cardBack}>
             <Text style={styles.cardBackText}>✨</Text>
             <Text style={styles.cardBackSub}>{index + 1}</Text>
           </View>
         </Animated.View>
-        <Animated.View style={[styles.card, styles.cardFront, { transform: [{ rotateY: backRotate }] }]}>
+        <Animated.View style={[styles.card, styles.cardFront, { transform: [{ perspective: 1000 }, { rotateY: backRotate }] }]}>
           <Text style={styles.cardName}>{card.name}</Text>
           <Text style={styles.cardArcana}>{card.arcana}{card.suit ? ` — ${card.suit}` : ''}</Text>
           <Text style={styles.cardMeaning}>{card.meaning}</Text>
@@ -49,7 +56,6 @@ const styles = StyleSheet.create({
   cardContainer: {
     width: 160,
     height: 240,
-    perspective: 1000,
   },
   card: {
     width: 160,

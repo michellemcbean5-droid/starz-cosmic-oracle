@@ -16,7 +16,11 @@ export const PlanetBadge: React.FC<PlanetBadgeProps> = ({ planet, sign, degree, 
   const sizeMap = { sm: 28, md: 40, lg: 56 };
   const s = sizeMap[size];
   return (
-    <View style={[styles.container, { width: s, height: s, borderColor: PLANET_COLORS[planet] }]}>
+    <View
+      style={[styles.container, { width: s, height: s, borderColor: PLANET_COLORS[planet] }]}
+      accessible={true}
+      accessibilityLabel={`${planet} in ${sign}${degree !== undefined ? ` at ${degree.toFixed(1)} degrees` : ''}${isRetrograde ? ', retrograde' : ''}`}
+    >
       <Text style={[styles.emoji, { fontSize: s * 0.45 }]} >{PLANET_EMOJIS[planet]}</Text>
       {isRetrograde && <Text style={styles.retro}>℞</Text>}
     </View>

@@ -27,10 +27,20 @@ export const UpgradePrompt: React.FC<UpgradePromptProps> = ({
       <Text style={styles.message}>
         Upgrade to {tierNames[tier]} to access {feature} and many more cosmic features.
       </Text>
-      <TouchableOpacity style={[styles.upgradeBtn, { backgroundColor: tierColors[tier] }]} onPress={onUpgrade}>
+      <TouchableOpacity
+        style={[styles.upgradeBtn, { backgroundColor: tierColors[tier] }]}
+        onPress={onUpgrade}
+        accessibilityRole="button"
+        accessibilityLabel={`Upgrade to ${tierNames[tier]} to unlock ${feature}`}
+      >
         <Text style={styles.upgradeBtnText}>✨ Upgrade to {tierNames[tier]}</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.dismissBtn} onPress={onDismiss}>
+      <TouchableOpacity
+        style={styles.dismissBtn}
+        onPress={onDismiss}
+        accessibilityRole="button"
+        accessibilityLabel="Dismiss upgrade prompt"
+      >
         <Text style={styles.dismissText}>Maybe later</Text>
       </TouchableOpacity>
     </View>

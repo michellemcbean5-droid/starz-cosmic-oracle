@@ -1,12 +1,12 @@
 import React from 'react';
-import { View, StyleSheet, Animated } from 'react-native';
+import { View, StyleSheet, Animated, StyleProp, ViewStyle, DimensionValue } from 'react-native';
 import { Colors } from '../constants/colors';
 
 interface SkeletonProps {
-  width?: number | string;
+  width?: DimensionValue;
   height?: number;
   borderRadius?: number;
-  style?: any;
+  style?: StyleProp<ViewStyle>;
 }
 
 export const Skeleton: React.FC<SkeletonProps> = ({
@@ -43,6 +43,8 @@ export const Skeleton: React.FC<SkeletonProps> = ({
         { width, height, borderRadius, opacity },
         style,
       ]}
+      accessibilityElementsHidden={true}
+      importantForAccessibility="no-hide-descendants"
     />
   );
 };

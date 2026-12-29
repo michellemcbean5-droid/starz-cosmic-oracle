@@ -11,5 +11,5 @@ export function useDailyReset() {
     if (user.lastReadingResetDate !== today) {
       reset();
     }
-  }, [user?.lastReadingResetDate]);
+  }, [user, reset]);
 }
