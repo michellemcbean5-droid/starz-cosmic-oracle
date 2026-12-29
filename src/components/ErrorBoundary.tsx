@@ -38,7 +38,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <Text style={styles.message}>
             The stars have momentarily misaligned. Don't worry — this is just a temporary cosmic hiccup.
           </Text>
-          <TouchableOpacity style={styles.button} onPress={this.handleReset}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={this.handleReset}
+            accessibilityRole="button"
+            accessibilityLabel="Restore cosmic balance and try again"
+          >
             <Text style={styles.buttonText}>✨ Restore Cosmic Balance</Text>
           </TouchableOpacity>
         </View>

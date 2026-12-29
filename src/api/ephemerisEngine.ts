@@ -23,12 +23,22 @@ const API_BASE =
 const TIMEOUT_MS = 12000;
 
 async function withTimeout<T>(promise: Promise<T>): Promise<T> {
-  return Promise.race([
-    promise,
-    new Promise<T>((_, reject) =>
-      setTimeout(() => reject(new Error('Ephemeris engine request timed out')), TIMEOUT_MS)
-    ),
-  ]);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<T>((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error('Ephemeris engine request timed out')),
+          TIMEOUT_MS,
+        );
+      }),
+    ]);
+  } finally {
+    // Clear the timer when the request wins the race — previously it stayed
+    // pending for the full TIMEOUT_MS, keeping the JS thread/timers alive.
+    if (timer) clearTimeout(timer);
+  }
 }
 
 export type BirthInput = {

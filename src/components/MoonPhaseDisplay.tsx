@@ -11,14 +11,23 @@ interface MoonPhaseDisplayProps {
 export const MoonPhaseDisplay: React.FC<MoonPhaseDisplayProps> = ({ phase }) => {
   return (
     <CosmicCard style={styles.container}>
-      <View style={styles.row}>
+      <View
+        style={styles.row}
+        accessible={true}
+        accessibilityLabel={`${phase.phase}, ${phase.illumination}% illuminated, ${phase.age} days old`}
+      >
         <Text style={styles.emoji}>{phase.emoji}</Text>
         <View style={styles.info}>
           <Text style={styles.phase}>{phase.phase}</Text>
           <Text style={styles.detail}>{phase.illumination}% illuminated · {phase.age} days old</Text>
         </View>
       </View>
-      <View style={styles.barBg}>
+      <View
+        style={styles.barBg}
+        accessible={true}
+        accessibilityRole="progressbar"
+        accessibilityValue={{ min: 0, max: 100, now: phase.illumination }}
+      >
         <View style={[styles.barFill, { width: `${phase.illumination}%` }]} />
       </View>
     </CosmicCard>

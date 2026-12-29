@@ -53,6 +53,18 @@
     "extra": {
       "eas": {
         "projectId": "your-eas-project-id"
+      },
+      "aiProviders": {
+        "openaiApiKey": "",
+        "anthropicApiKey": "",
+        "geminiApiKey": "",
+        "mistralApiKey": "",
+        "groqApiKey": "",
+        "deepseekApiKey": "",
+        "cohereApiKey": "",
+        "huggingfaceApiKey": "",
+        "stabilityApiKey": "",
+        "replicateApiKey": ""
       }
     }
   }

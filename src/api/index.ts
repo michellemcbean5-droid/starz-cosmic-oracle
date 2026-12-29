@@ -4,4 +4,5 @@ export * from './moon';
 export * from './planets';
 export * from './birthChart';
 export * from './ai';
+export * from './providers';
 export * from './ephemerisEngine';
