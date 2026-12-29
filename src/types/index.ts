@@ -107,6 +107,10 @@ export type CompatibilityResult = {
   sign2: ZodiacSign;
   score: number;
   description: string;
+  /** Pair-specific strengths from the local sign-pair data (birth-date flow). */
+  strengths?: string[];
+  /** Pair-specific watch-outs from the local sign-pair data (birth-date flow). */
+  watchOuts?: string[];
   aiAnalysis?: string;
 };
 

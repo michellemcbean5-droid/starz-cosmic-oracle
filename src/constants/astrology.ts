@@ -18,6 +18,12 @@ export const ZODIAC_ELEMENTS: Record<ZodiacSign, 'Fire' | 'Earth' | 'Air' | 'Wat
   Sagittarius: 'Fire', Capricorn: 'Earth', Aquarius: 'Air', Pisces: 'Water',
 };
 
+export const ZODIAC_MODALITIES: Record<ZodiacSign, 'Cardinal' | 'Fixed' | 'Mutable'> = {
+  Aries: 'Cardinal', Taurus: 'Fixed', Gemini: 'Mutable', Cancer: 'Cardinal',
+  Leo: 'Fixed', Virgo: 'Mutable', Libra: 'Cardinal', Scorpio: 'Fixed',
+  Sagittarius: 'Mutable', Capricorn: 'Cardinal', Aquarius: 'Fixed', Pisces: 'Mutable',
+};
+
 export const ZODIAC_DATES: Record<ZodiacSign, { start: [number, number]; end: [number, number] }> = {
   Aries: { start: [3, 21], end: [4, 19] },
   Taurus: { start: [4, 20], end: [5, 20] },

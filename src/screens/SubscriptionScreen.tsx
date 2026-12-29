@@ -24,7 +24,7 @@ const TIERS = [
     name: 'Free',
     price: '$0',
     period: '/mo',
-    features: ['3 daily readings', 'Basic horoscope', 'Moon phase tracker', 'Ad-supported'],
+    features: ['3 daily readings', 'Basic horoscope', 'Moon phase tracker', 'Friend compatibility — always free', 'Ad-supported'],
     cta: 'Current Plan',
     highlight: false,
     color: Colors.textMuted,
@@ -44,7 +44,7 @@ const TIERS = [
     name: 'Pro',
     price: '$29.99',
     period: '/mo',
-    features: ['Everything in Premium', 'Full birth chart', 'Planetary transits', 'Dream interpretation', 'Compatibility analysis', 'Priority support'],
+    features: ['Everything in Premium', 'Full birth chart', 'Planetary transits', 'Dream interpretation', 'Priority support'],
     cta: 'Upgrade to Pro',
     highlight: false,
     color: Colors.starGold,
@@ -209,6 +209,35 @@ export const SubscriptionScreen: React.FC = () => {
             </CosmicCard>
           ))}
 
+          <CosmicCard style={styles.honestyCard}>
+            <Text style={styles.honestyTitle}>🤝 Honest Pricing — No Tricks</Text>
+            <Text style={styles.honestyText}>
+              Premium is $9.99/month. Pro is $29.99/month. That is the full price,
+              billed monthly through Google Play — in plain sight, before you pay.
+            </Text>
+            <Text style={styles.honestyText}>
+              ✓ No weekly charges. We do not sell weekly plans, ever.
+            </Text>
+            <Text style={styles.honestyText}>
+              ✓ No surprise trial conversion. There is no free trial quietly waiting
+              to turn into a paid plan — if a trial is ever offered, its price and
+              first charge date will be shown before you confirm anything.
+            </Text>
+            <Text style={styles.honestyText}>
+              ✓ Cancel anytime in Google Play (Profile → Payments &amp; subscriptions
+              → Subscriptions). Your plan stays active until the end of the month
+              you already paid for. No cancellation fees, no phone call required.
+            </Text>
+            <Text style={styles.honestyText}>
+              ✓ Friend compatibility is free on every plan — it is not locked
+              behind these upgrades, and it never will be.
+            </Text>
+            <Text style={styles.honestyText}>
+              Elite is not on sale yet. Its button says so, and it stays that way
+              until Elite can actually be purchased.
+            </Text>
+          </CosmicCard>
+
           <PromoCodeInput />
 
           <CosmicCard style={styles.referralCard}>
@@ -230,7 +259,7 @@ export const SubscriptionScreen: React.FC = () => {
           </CosmicCard>
 
           <Text style={styles.terms}>
-            Subscriptions auto-renew. Cancel anytime in your app store settings. RevenueCat integration ready for production.
+            Subscriptions are billed through Google Play (Android) or the App Store (iOS) at the prices shown above and auto-renew until cancelled. Cancel anytime in your store's subscription settings.
           </Text>
         </ScrollView>
       </SafeAreaView>
@@ -258,6 +287,9 @@ const styles = StyleSheet.create({
   ctaBtnActive: { backgroundColor: 'rgba(46, 204, 113, 0.2)', borderColor: Colors.success },
   ctaBtnHighlight: { backgroundColor: Colors.primary, borderColor: Colors.primaryLight },
   ctaText: { color: Colors.textPrimary, fontWeight: 'bold', fontSize: 15 },
+  honestyCard: { marginBottom: 16, borderColor: Colors.success, borderWidth: 1 },
+  honestyTitle: { fontSize: 17, fontWeight: 'bold', color: Colors.success, marginBottom: 10 },
+  honestyText: { fontSize: 13, color: Colors.textSecondary, lineHeight: 20, marginBottom: 10 },
   referralCard: { marginTop: 16, marginBottom: 16 },
   referralTitle: { fontSize: 18, fontWeight: 'bold', color: Colors.starGold, marginBottom: 8 },
   referralText: { fontSize: 14, color: Colors.textSecondary, lineHeight: 20, marginBottom: 8 },

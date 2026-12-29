@@ -158,7 +158,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       case 'elite':
         return { 
           dailyReadings: -1, 
-          features: ['Unlimited readings', 'AI-enhanced horoscopes', 'Full birth chart', 'Planetary transits', 'Dream interpretation', 'Compatibility analysis', 'Numerology insights', 'Priority support', 'No ads', 'Data export'] 
+          features: ['Unlimited readings', 'AI-enhanced horoscopes', 'Full birth chart', 'Planetary transits', 'Dream interpretation', 'Numerology insights', 'Priority support', 'No ads', 'Data export']
         };
       case 'pro':
         return { 
@@ -173,7 +173,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       default:
         return { 
           dailyReadings: 3, 
-          features: ['3 daily readings', 'Basic horoscope', 'Moon phase tracker', 'Ad-supported'] 
+          features: ['3 daily readings', 'Basic horoscope', 'Moon phase tracker', 'Friend compatibility (always free)', 'Ad-supported']
         };
     }
   },

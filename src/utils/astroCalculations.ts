@@ -74,6 +74,36 @@ export function calculateSunSign(birthDate: Date): ZodiacSign {
 }
 
 /**
+ * Parse a strict YYYY-MM-DD birth date string.
+ * Returns null for malformed input or impossible calendar dates
+ * (e.g. 1990-02-30). Pure string/calendar validation — no astronomy.
+ */
+export function parseBirthDateString(value: string): { year: number; month: number; day: number } | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  // Reject overflow dates like Feb 30 (Date would silently roll over).
+  const probe = new Date(year, month - 1, day);
+  if (probe.getFullYear() !== year || probe.getMonth() !== month - 1 || probe.getDate() !== day) {
+    return null;
+  }
+  return { year, month, day };
+}
+
+/**
+ * Sun sign for a YYYY-MM-DD birth date string, or null if the string is
+ * not a valid date. Uses local noon (same convention as ProfileScreen)
+ * so the result is stable across timezones for all but cusp-edge births.
+ */
+export function sunSignFromBirthDateString(value: string): ZodiacSign | null {
+  if (!parseBirthDateString(value)) return null;
+  return calculateSunSign(new Date(`${value.trim()}T12:00:00`));
+}
+
+/**
  * Calculate moon position using simplified astronomical algorithm
  * (Meeus algorithm approximation)
  */
