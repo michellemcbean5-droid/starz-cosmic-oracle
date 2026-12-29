@@ -1,4 +1,6 @@
-import { describe, it, expect } from 'vitest'
+// This project tests with Jest (see package.json), not Vitest — the old
+// `from 'vitest'` import made the whole suite fail to run. Jest provides
+// describe/it/expect as globals, typed via @types/jest.
 
 describe('Example utilities', () => {
   it('basic math works', () => {

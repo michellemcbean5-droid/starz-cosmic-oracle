@@ -9,8 +9,8 @@ jest.mock('expo-haptics', () => ({
 }));
 jest.mock('expo-notifications', () => ({
   setNotificationHandler: jest.fn(),
-  requestPermissionsAsync: jest.fn().mockResolvedValue({ status: 'granted' }),
-  scheduleNotificationAsync: jest.fn().mockResolvedValue('notif-id'),
+  requestPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
+  scheduleNotificationAsync: jest.fn(async () => 'notif-id'),
   cancelAllScheduledNotificationsAsync: jest.fn(),
 }));
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -22,7 +22,7 @@ jest.mock('react-native-reanimated', () => {
   return Reanimated;
 });
 jest.mock('expo-sharing', () => ({
-  shareAsync: jest.fn().mockResolvedValue(undefined),
+  shareAsync: jest.fn(async () => undefined),
 }));
 jest.mock('expo-constants', () => ({
   default: { manifest: {} },

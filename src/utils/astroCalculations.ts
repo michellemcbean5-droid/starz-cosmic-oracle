@@ -29,7 +29,11 @@ export function calculateMoonPhase(date: Date): MoonPhase {
   const synodicMonth = 29.53058867; // days
   const daysSinceNew = jd - knownNewMoon;
   const moonAge = ((daysSinceNew % synodicMonth) + synodicMonth) % synodicMonth;
-  const phaseIndex = Math.floor((moonAge / synodicMonth) * 8) % 8;
+  // Center each named phase on its exact moment (round, not floor):
+  // verified against the reference new moon (Jan 6, 2000) and the known
+  // full moon of Jan 21, 2000 — floor() reported that full moon as
+  // "Waxing Gibbous".
+  const phaseIndex = Math.round((moonAge / synodicMonth) * 8) % 8;
   const illumination = (1 - Math.cos((moonAge / synodicMonth) * 2 * Math.PI)) / 2;
   const phaseNames = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
   const emojis = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];

@@ -8,17 +8,28 @@ interface HistoryState {
   compatibilities: CompatibilityResult[];
   numerologyReadings: NumerologyReading[];
   loadHistory: () => Promise<void>;
-  addReading: (item: Omit<ReadingHistoryItem, 'id'>) => Promise<void>;
-  addDream: (dream: Omit<DreamInterpretation, 'id'>) => Promise<void>;
-  addCompatibility: (comp: CompatibilityResult) => Promise<void>;
-  addNumerology: (reading: NumerologyReading) => Promise<void>;
+  addReading: (item: Omit<ReadingHistoryItem, 'id'>) => void;
+  addDream: (dream: Omit<DreamInterpretation, 'id'>) => void;
+  addCompatibility: (comp: CompatibilityResult) => void;
+  addNumerology: (reading: NumerologyReading) => void;
   clearHistory: () => Promise<void>;
   clearDreams: () => Promise<void>;
   clearCompatibilities: () => Promise<void>;
   clearNumerology: () => Promise<void>;
 }
 
-export const useHistoryStore = create<HistoryState>((set) => ({
+const MAX_HISTORY = 100;
+const MAX_SAVED = 50;
+
+// Monotonic suffix so items created in the same millisecond still get
+// unique ids (Date.now() alone collided on rapid successive adds).
+let idCounter = 0;
+function nextId(prefix: string): string {
+  idCounter += 1;
+  return `${prefix}-${Date.now()}-${idCounter}`;
+}
+
+export const useHistoryStore = create<HistoryState>((set, get) => ({
   history: [],
   dreams: [],
   compatibilities: [],
@@ -35,34 +46,34 @@ export const useHistoryStore = create<HistoryState>((set) => ({
     if (storedNum) set({ numerologyReadings: storedNum });
   },
 
-  addReading: async (item) => {
-    const stored = await Storage.get<ReadingHistoryItem[]>('reading_history') || [];
-    const newItem: ReadingHistoryItem = { ...item, id: `reading-${Date.now()}` };
-    const updated = [newItem, ...stored].slice(0, 100);
-    await Storage.set('reading_history', updated);
+  // Adds update state synchronously from in-memory state (instant UI, no
+  // read-modify-write race against AsyncStorage) and persist in the
+  // background. Previously every add re-read storage and only set state
+  // after the await, so rapid adds lost items and the UI lagged a tick.
+  addReading: (item) => {
+    const newItem: ReadingHistoryItem = { ...item, id: nextId('reading') };
+    const updated = [newItem, ...get().history].slice(0, MAX_HISTORY);
     set({ history: updated });
+    void Storage.set('reading_history', updated);
   },
 
-  addDream: async (dream) => {
-    const stored = await Storage.get<DreamInterpretation[]>('dream_history') || [];
-    const newItem: DreamInterpretation = { ...dream, id: `dream-${Date.now()}` };
-    const updated = [newItem, ...stored].slice(0, 50);
-    await Storage.set('dream_history', updated);
+  addDream: (dream) => {
+    const newItem: DreamInterpretation = { ...dream, id: nextId('dream') };
+    const updated = [newItem, ...get().dreams].slice(0, MAX_SAVED);
     set({ dreams: updated });
+    void Storage.set('dream_history', updated);
   },
 
-  addCompatibility: async (comp) => {
-    const stored = await Storage.get<CompatibilityResult[]>('compatibility_history') || [];
-    const updated = [comp, ...stored].slice(0, 50);
-    await Storage.set('compatibility_history', updated);
+  addCompatibility: (comp) => {
+    const updated = [comp, ...get().compatibilities].slice(0, MAX_SAVED);
     set({ compatibilities: updated });
+    void Storage.set('compatibility_history', updated);
   },
 
-  addNumerology: async (reading) => {
-    const stored = await Storage.get<NumerologyReading[]>('numerology_history') || [];
-    const updated = [reading, ...stored].slice(0, 50);
-    await Storage.set('numerology_history', updated);
+  addNumerology: (reading) => {
+    const updated = [reading, ...get().numerologyReadings].slice(0, MAX_SAVED);
     set({ numerologyReadings: updated });
+    void Storage.set('numerology_history', updated);
   },
 
   clearHistory: async () => {

@@ -35,10 +35,10 @@ const MASTER_ACCESS_CODE = process.env.MASTER_ACCESS_CODE || 'STARZ-ELITE-2024';
 
 // Promo codes database
 const PROMO_CODES: Record<string, PromoCode> = {
-  'COSMIC50': { code: 'COSMIC50', tier: 'premium', discountPercent: 50, expiresAt: '2025-12-31', usesRemaining: 100 },
-  'STARZPRO': { code: 'STARZPRO', tier: 'pro', discountPercent: 30, expiresAt: '2025-12-31', usesRemaining: 50 },
-  'NEWMOON': { code: 'NEWMOON', tier: 'premium', discountPercent: 100, expiresAt: '2025-06-30', usesRemaining: 200 },
-  'ELITE2024': { code: 'ELITE2024', tier: 'elite', discountPercent: 25, expiresAt: '2025-12-31', usesRemaining: 20 },
+  'COSMIC50': { code: 'COSMIC50', tier: 'premium', discountPercent: 50, expiresAt: '2027-12-31', usesRemaining: 100 },
+  'STARZPRO': { code: 'STARZPRO', tier: 'pro', discountPercent: 30, expiresAt: '2027-12-31', usesRemaining: 50 },
+  'NEWMOON': { code: 'NEWMOON', tier: 'premium', discountPercent: 100, expiresAt: '2027-06-30', usesRemaining: 200 },
+  'ELITE2024': { code: 'ELITE2024', tier: 'elite', discountPercent: 25, expiresAt: '2027-12-31', usesRemaining: 20 },
 };
 
 export const useAuthStore = create<AuthState>((set, get) => ({
